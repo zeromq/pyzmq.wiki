@@ -1,3 +1,1 @@
-This is a forked repository. Have a look at
-        "ellisonbg's pyzmq wiki":/ellisonbg/pyzmq
-        for more information.
+This is the main PyØMQ wiki.
