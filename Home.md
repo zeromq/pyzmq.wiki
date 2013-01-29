@@ -1,1 +1,1 @@
-[Building and Installing PyZMQ](Building-and-Installing-PyZMQ)
+[Building and Installing PyZMQ](wiki/Building-and-Installing-PyZMQ)
