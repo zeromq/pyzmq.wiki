@@ -83,4 +83,4 @@ And now you should have an egg in `dist/pyznq-13.0dev-linux-armv.egg`, that will
   - install SL4A from http://android-scripting.googlecode.com/files/sl4a_r4.apk
   - install python-for-android from within SL4A
   - optionally create the py script to run from shell, see http://code.google.com/p/python-for-android/wiki/RunPythonFromShell and notice my comment on the version of the script I use and my environment (rooted recompiled kernel with busybox)
-  - run in python : "import zmq"  and it works
+  - run in python : `import zmq`  and it works
