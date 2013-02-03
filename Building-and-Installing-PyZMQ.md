@@ -132,6 +132,15 @@ And to build a 32+64b intel fat binary, add `--universal`:
 
 This will install libzmq in /usr/local.
 
+## PyPy
+
+as of 13.0, PyZMQ includes a CFFI backend for PyPy compatiblity.
+Just install, and it should work.
+
+## Android
+
+[Cross-compiling PyZMQ for Android](Cross-compiling-PyZMQ-for-Android)
+
 ## Development
 
 To develop PyZMQ, you will need to install Cython, version 0.15 or
