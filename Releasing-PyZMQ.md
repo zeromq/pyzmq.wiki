@@ -1,5 +1,5 @@
 Currently, we are using the following steps to release PyZMQ:
--   Make sure `README.rst` has an updated list of contributors.
+-   Make sure `AUTHORS.md` has an updated list of contributors.
 -   Check the version number in `zmq/sugar/version.py`.
 -   Remove old `MANIFEST` and `egg-info` files and `dist` and `build`
     directories (`python setup.py clean`).
