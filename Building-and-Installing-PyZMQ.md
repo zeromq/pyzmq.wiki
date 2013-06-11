@@ -137,6 +137,12 @@ This will install libzmq in /usr/local.
 as of 13.0, PyZMQ includes a CFFI backend for PyPy compatiblity.
 Just install, and it should work.
 
+### Non standard install directories with CFFI
+
+However if zeromq is installed to a non default directory such as /usr/local then CFFI compilation will fail. In that situation adding something like below will allow you to use non standard directories:
+
+    LIBRARY_PATH=../../zeromq_3.2.3_install/lib/ C_INCLUDE_PATH=../../zeromq_3.2.3_install/include/ pypy-c -c "import zmq"
+
 ## Android
 
 [Cross-compiling PyZMQ for Android](Cross-compiling-PyZMQ-for-Android)
