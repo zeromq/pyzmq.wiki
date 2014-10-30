@@ -6,7 +6,7 @@ Right now, I'm running this on Windows 8.1 x64.
 Commands assume powershell run as admin.
 
 1. install [chocolatey](https://chocolatey.org/)
-2. `choco install atom git` *may need git.commandline*
+2. `choco install atom git git.commandline`
 3. `choco install python3 python2 python3-x86_32 python2-x86_32`
 4. install [SDK 7](http://www.microsoft.com/en-us/download/details.aspx?id=3138) (.NET 3.5sp1)
    - first run installs .NET 3.5, requires reboot, then run again
