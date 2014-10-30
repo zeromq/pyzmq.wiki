@@ -14,15 +14,17 @@ Commands assume powershell run as admin.
 5. install [SDK 7.1](http://www.microsoft.com/en-us/download/details.aspx?id=8279) (.NET 4)
    - uncheck samples
 6. symlinks for pattern in choco python:
-   - `cmd /c mklink /d C:\Python27_64 C:\tools\python2`
-   - `cmd /c mklink /d C:\Python27 C:\tools\python2-x86_32`
-   - `cmd /c mklink /d C:\Python34_64 C:\tools\python3`
-   - `cmd /c mklink /d C:\Python34 C:\tools\python3-x86_32`
+
+
+       cmd /c mklink /d C:\Python27_64 C:\tools\python2
+       cmd /c mklink /d C:\Python27 C:\tools\python2-x86_32
+       cmd /c mklink /d C:\Python34_64 C:\tools\python3
+       cmd /c mklink /d C:\Python34 C:\tools\python3-x86_32
 7. install setuptools, pip on Python 2
-   - `(Invoke-WebRequest https://bootstrap.pypa.io/ez_setup.py).Content | C:\Python27\Python -`
-   - `(Invoke-WebRequest https://bootstrap.pypa.io/ez_setup.py).Content | C:\Python27_64\Python -`
-   - `C:\Python27\Python -m easy_install --upgrade pip`
-   - `C:\Python27_64\Python -m easy_install --upgrade pip
+       (Invoke-WebRequest https://bootstrap.pypa.io/ez_setup.py).Content | C:\Python27\Python -
+       (Invoke-WebRequest https://bootstrap.pypa.io/ez_setup.py).Content | C:\Python27_64\Python -
+       C:\Python27\Python -m easy_install --upgrade pip
+       C:\Python27_64\Python -m easy_install --upgrade pip
 
 At this point, I can build a pyzmq bdist with:
     
