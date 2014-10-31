@@ -22,8 +22,9 @@ Commands assume powershell run as admin.
 
 7. install setuptools, pip on Python 2
 
-        (Invoke-WebRequest https://bootstrap.pypa.io/ez_setup.py).Content | C:\Python27\Python -
-        (Invoke-WebRequest https://bootstrap.pypa.io/ez_setup.py).Content | C:\Python27_64\Python -
+        $ez_setup = (Invoke-WebRequest https://bootstrap.pypa.io/ez_setup.py).Content
+        echo $ez_setup | C:\Python27\Python -
+        echo $ez_setup | C:\Python27_64\Python -
         C:\Python27\Python -m easy_install --upgrade pip
         C:\Python27_64\Python -m easy_install --upgrade pip
 
