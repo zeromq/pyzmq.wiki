@@ -22,11 +22,9 @@ Commands assume powershell run as admin.
 
 7. install setuptools, pip on Python 2
 
-        $ez_setup = (Invoke-WebRequest https://bootstrap.pypa.io/ez_setup.py).Content
-        echo $ez_setup | C:\Python27\Python -
-        echo $ez_setup | C:\Python27_64\Python -
-        C:\Python27\Python -m easy_install --upgrade pip
-        C:\Python27_64\Python -m easy_install --upgrade pip
+        $get_pip = (Invoke-WebRequest https://bootstrap.pypa.io/get-pip.py).Content
+        echo $get_pip | C:\Python27\Python -
+        echo $get_pip | C:\Python27_64\Python -
 
 At this point, I can build a pyzmq bdist with:
     
