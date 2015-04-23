@@ -29,7 +29,7 @@ Commands assume powershell run as admin.
 At this point, I can build a pyzmq bdist with:
     
     # update everything
-    choco update
+    choco upgrade all
 
     cmd /k tools/release_windows.bat [upload]
 
