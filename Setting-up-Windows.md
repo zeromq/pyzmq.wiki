@@ -9,7 +9,8 @@ Commands assume powershell run as admin.
 2. `choco install atom git git.commandline`
 3. `choco install python3 python2 python3-x86_32 python2-x86_32`
 4. install Python 3.4 manually from Python.org (until there's a python34 package)
-4. `choco install windows-sdk-7.0 windows-sdk-7.1` (may reboot)
+4. `choco install windows-sdk-7.0`
+4. `choco install windows-sdk-7.1` (had to remove vc2010 redistributable or it would fail)
 6. symlinks for paths in choco python:
 
         cmd /c mklink /d C:\Python27_64 C:\ProgramData\chocolatey\lib\python2\tools
