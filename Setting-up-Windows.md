@@ -12,10 +12,10 @@ Commands assume powershell run as admin.
 4. `choco install windows-sdk-7.0 windows-sdk-7.1` (may reboot)
 6. symlinks for paths in choco python:
 
-        cmd /c mklink /d C:\Python27_64 C:\tools\python2
-        cmd /c mklink /d C:\Python27 C:\tools\python2-x86_32
-        cmd /c mklink /d C:\Python35_64 C:\tools\python3
-        cmd /c mklink /d C:\Python35 C:\tools\python3-x86_32
+        cmd /c mklink /d C:\Python27_64 C:\ProgramData\chocolatey\lib\python2\tools
+        cmd /c mklink /d C:\Python27 C:\ProgramData\chocolatey\lib\python2-x86_32\tools
+        cmd /c mklink /d C:\Python35_64 C:\ProgramData\chocolatey\lib\python3\tools
+        cmd /c mklink /d C:\Python35 C:\ProgramData\chocolatey\lib\python3-x86_32\tools
 
 At this point, I can build a pyzmq bdist with:
     
