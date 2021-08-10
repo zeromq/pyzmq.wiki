@@ -1,9 +1,19 @@
 ## pip
 
-We build wheels for macOS and Windows, so we recommend that those platforms
-use `pip install pyzmq`.
+We build wheels with [cibuildwheel](https://cibuildwheel.readthedocs.io),
+which means the following platform/Python combinations currently get wheels:
 
-We have pip wheels for all currently supported versions of Python, as well as some old, unsupported version of Python that still work, such as Python 2.7 which has reached end-of-life in January 2020 (for now).
+
+ OS | architecture | Python 
+----|--------------|-------
+macOS | x86_64 | 3.6-3.10 , pypy-3.7
+macOS | universal2 (arm + intel) | 3.9-3.10
+Windows | x86/amd64 | 3.6-3.10
+Windows |amd64 | pypy-3.7
+manylinux1 (CentOS 5) | 32/64b x86 | 3.6, 3.7
+manylinux2010 (CentOS 6) | 32/64b x86 | 3.8-3.10, pypy-3.7
+manylinux2014 (CentOS 7) | arm64 (aarch64) | 3.6-3.10
+
 
 We have binary installers for various Pythons on macOS and Windows, so you
 should be able to just `pip install pyzmq` in most situations. These
@@ -26,15 +36,27 @@ To install pyzmq ignoring wheels, you can do:
 
     pip install --no-binary pyzmq pyzmq
 
-Linking against system libzmq is still the preferred mechanism, so pyzmq
-will try pretty hard to find it. You can skip the searching by
-explicitly specifying that pyzmq build its own libzmq:
+Linking against system libzmq is the preferred mechanism, so pyzmq
+will try pretty hard to find it, including using tools such as `pkg-config` if available.
 
-    $> pip install pyzmq --install-option="--zmq=bundled"
 
-Or you can specify where your libzmq is to link against it explicitly:
+Note that recent versions of pip (as of 2021) do not support `--install-option` command-line arguments (pip accepts them, but does not pass them along to setup.py),
+so environment variables must be used to configure compilation
 
-    $> pip install pyzmq --install-option="--zmq=/usr/local"
+You can skip the searching by specifying environment variables `ZMQ_PREFIX`:
+
+```bash
+ZMQ_PREFIX=/opt/my/zmq-prefix pip install --no-binary pyzmq
+```
+
+or tell it to build libzmq as an Extension:
+
+```bash
+ZMQ_PREFIX=bundled pip install --no-binary pyzmq pyzmq
+```
+
+If you want pyzmq to expose zmq DRAFT APIs (experimental and not fully supported),
+add `ZMQ_DRAFT_API=1`.
 
 Cython is not required to build pyzmq from a release package, but it is
 required if you want to develop pyzmq, or build directly from our
